@@ -10,7 +10,7 @@ const LoginPage = () => {
   const { login } = useAuth(); // Use the login function from AuthContext
 
   const handleLogin = async (email: string, password: string) => {
-    const response = await fetch("http://localhost:5000/login", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}/login`, {
       // Send POST to /login
       method: "POST",
       headers: {

@@ -1,3 +1,3 @@
 export const jwtConstants = {
-  secret: 'your-secret-key', // Replace with a secure key
+  secret: process.env.JWT_SECRET ?? 'your-secret-key', // Replace with a secure key
 };
