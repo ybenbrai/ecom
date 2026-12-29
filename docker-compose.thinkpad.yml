@@ -1,35 +1,18 @@
 # Self-hosted setup (Coolify)
 services:
-  db:
-    image: mysql:8.0
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-      MYSQL_DATABASE: ecom
-      MYSQL_USER: ecom
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-    volumes:
-      - ecom_db:/var/lib/mysql
-    healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uecom -p$$MYSQL_PASSWORD"]
-      interval: 5s
-      timeout: 5s
-      retries: 30
-      start_period: 40s
   backend:
     build: ./backend_client
     restart: unless-stopped
     environment:
       PORT: 5000
-      DB_HOST: db
+      DB_HOST: ${DB_HOST}
       DB_PORT: 3306
       DB_USERNAME: ecom
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ecom
       JWT_SECRET: ${JWT_SECRET}
-    depends_on:
-      db:
-        condition: service_healthy
+    # The shared database server is on Coolify's own network
+    networks: [default, coolify]
   frontend:
     build:
       context: ./client_front
@@ -38,5 +21,6 @@ services:
         INTERNAL_API_URL: http://backend:5000
     restart: unless-stopped
     depends_on: [backend]
-volumes:
-  ecom_db:
+networks:
+  coolify:
+    external: true
