@@ -1,4 +1,7 @@
-import { Module } from '@nestjs/common';
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_GUARD, APP_PIPE } from '@nestjs/core';
+import { AccessGuard } from 'src/auth/access.guard';
+import { JwtStrategy } from 'src/auth/jwt.strategy';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ProductModule } from './product.module';
@@ -60,6 +63,11 @@ import { UsersModule } from './user.module';
     PaymentModule,
     ProductImageModule,
     NewsModule,
+  ],
+  providers: [
+    JwtStrategy,
+    { provide: APP_GUARD, useClass: AccessGuard },
+    { provide: APP_PIPE, useClass: ValidationPipe },
   ],
 })
 export class AppModule {}

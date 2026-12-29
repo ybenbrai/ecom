@@ -8,7 +8,6 @@ import {
   Delete,
   HttpException,
   HttpStatus,
-  UseGuards,
   Request,
 } from '@nestjs/common';
 import { User } from 'src/entities/user.entity';
@@ -16,11 +15,11 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt'; // Import bcrypt
 import { CreateUserDto } from 'src/dto/create-user.dto';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { LoggedIn, Public } from 'src/auth/public.decorator';
 
 @Controller('users')
 export class UserController {
-  @UseGuards(JwtAuthGuard) // Protect this route
+  @LoggedIn()
   @Get('profile')
   getProfile(@Request() req) {
     return req.user; // Return the authenticated user
@@ -31,6 +30,7 @@ export class UserController {
     private readonly userRepository: Repository<User>,
   ) {}
 
+  @Public()
   @Post()
   async createUser(@Body() body: CreateUserDto) {
     const { name, email, password } = body;
@@ -57,7 +57,7 @@ export class UserController {
       password: hashedPassword, // Use the hashed password
     });
     await this.userRepository.save(user);
-    return user;
+    return { id: user.id, name: user.name, email: user.email };
   }
 
   @Get()

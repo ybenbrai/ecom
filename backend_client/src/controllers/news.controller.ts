@@ -8,11 +8,13 @@ import {
   Delete,
 } from '@nestjs/common';
 import { NewsService } from 'src/services/news.service';
+import { Public } from 'src/auth/public.decorator';
 
 @Controller('news')
 export class NewsController {
   constructor(private readonly newsService: NewsService) {}
 
+  @Public()
   @Get()
   async findAll() {
     return this.newsService.findAll();

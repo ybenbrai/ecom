@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { ProductService } from '../services/product.service';
 import { Product } from 'src/entities/product.entity';
+import { Public } from 'src/auth/public.decorator';
 
 @Controller('products')
 export class ProductController {
@@ -34,6 +35,7 @@ export class ProductController {
     }
   }
 
+  @Public()
   @Get()
   async getProducts(): Promise<Product[]> {
     try {
@@ -46,6 +48,7 @@ export class ProductController {
     }
   }
 
+  @Public()
   @Get(':id')
   async getProduct(@Param('id') id: number): Promise<Product> {
     try {

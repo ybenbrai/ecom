@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+
 export const jwtConstants = {
-  secret: process.env.JWT_SECRET ?? 'your-secret-key', // Replace with a secure key
+  secret: process.env.JWT_SECRET ?? randomBytes(32).toString('hex'), // logins end at restart when it is not set
 };

@@ -11,6 +11,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ecom
       JWT_SECRET: ${JWT_SECRET}
+      ADMIN_USER_ID: ${ADMIN_USER_ID:-}
     # The shared database server is on Coolify's own network
     networks: [default, coolify]
   frontend:
