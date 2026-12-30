@@ -46,6 +46,8 @@ import { UsersModule } from './user.module';
           ProductImage,
           News,
         ],
+        // The database is on a private network without TLS; without this, logins fail after the database restarts
+        extra: { allowPublicKeyRetrieval: true },
         synchronize: true,
       }),
       inject: [ConfigService],
